@@ -1,0 +1,8 @@
+{
+  "name":"neopay-vercel-qris",
+  "version":"1.0.0",
+  "dependencies":{
+    "nanoid":"^4.0.0",
+    "qrcode":"^1.5.3"
+  }
+}

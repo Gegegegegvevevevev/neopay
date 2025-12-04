@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>NeoPay QRIS Generator</title></head>
+<body style="font-family:Arial;background:#001933;color:white;padding:20px">
+
+<h2>NeoPay - QRIS Generator + Invoice</h2>
+
+<form id='payForm'>
+Jumlah: <input name='amount' type='number' required><br><br>
+Metode: 
+<select name='method'>
+<option value='dana'>DANA</option>
+<option value='gopay'>GoPay</option>
+<option value='qris'>QRIS</option>
+</select><br><br>
+Payload (Nomor / Data QRIS): <input name='payload' type='text' required><br><br>
+Admin Fee: <input name='admin' type='number' required><br><br>
+<button type='submit'>Buat Invoice</button>
+</form>
+
+<script>
+document.getElementById('payForm').onsubmit=async(e)=>{
+ e.preventDefault();
+ const fd=new FormData(e.target);
+ const body={};
+ fd.forEach((v,k)=>body[k]=v);
+
+ const r=await fetch('/api/create-invoice',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const j=await r.json();
+ window.location='/api/invoice/'+j.id;
+};
+</script>
+</body></html>
